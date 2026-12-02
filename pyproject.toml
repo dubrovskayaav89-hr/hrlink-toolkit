@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hrlink-toolkit"
+version = "0.1.0"
+description = "Read-only HRlink CLI and MCP server"
+requires-python = ">=3.11"
+dependencies = ["mcp==1.30.0", "keyring==25.7.0; sys_platform == 'win32'"]
+
+[project.scripts]
+hrlink = "hrlink_toolkit.cli:main"
+hrlink-mcp = "hrlink_toolkit.server:main"
+
+[tool.setuptools.packages.find]
+include = ["hrlink_toolkit*"]
